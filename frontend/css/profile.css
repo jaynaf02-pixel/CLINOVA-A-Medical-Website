@@ -1,0 +1,226 @@
+/* Clinova – css/profile.css  (self-contained)
+   Load AFTER style.css. Needs only style.css + this file. */
+
+/* ---------- Page spacing ---------- */
+.page-heading,
+.profile-info-card,
+.main-content>footer {
+    margin-left: 32px;
+    margin-right: 32px;
+}
+
+.page-heading {
+    margin-top: 32px;
+    margin-bottom: 24px;
+}
+
+.page-heading h1 {
+    font-size: 1.9rem;
+    color: var(--green-900);
+}
+
+.page-heading p {
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+/* ---------- Profile cards ---------- */
+.profile-info-card {
+    max-width: 800px;
+    margin-bottom: 24px;
+    padding: 24px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--green-700);
+    border-radius: var(--radius);
+}
+
+.profile-info-card h2 {
+    margin-bottom: 12px;
+    font-size: 1.25rem;
+    color: var(--green-900);
+}
+
+.profile-info-card>p {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+/* warning card */
+.profile-info-card.privacy-warning {
+    background: #fff9e6;
+    border-color: #f5e3a8;
+    border-top-color: var(--yellow);
+}
+
+.privacy-warning h2 {
+    color: #8a6100;
+}
+
+.privacy-warning>p {
+    color: #6b4f00;
+}
+
+/* ---------- Account details (filled by profile.js) ---------- */
+#profileDetails {
+    margin-bottom: 16px;
+}
+
+#profileDetails p {
+    color: var(--muted);
+}
+
+#profileDetails dl,
+#profileDetails .profile-grid {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 10px 24px;
+}
+
+#profileDetails dt,
+#profileDetails .profile-label {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+#profileDetails dd,
+#profileDetails .profile-value {
+    margin: 0;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+}
+
+#profileDetails .profile-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+#profileDetails .profile-row:last-child {
+    border-bottom: none;
+}
+
+#profileDetails .profile-row strong {
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: normal;
+}
+
+/* ---------- Message ---------- */
+.form-message {
+    margin-bottom: 16px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    background: var(--bg);
+    color: var(--muted);
+}
+
+.form-message:empty {
+    display: none;
+}
+
+.form-message.success,
+.form-message.is-success {
+    background: #e6f6ee;
+    color: #067647;
+}
+
+.form-message.error,
+.form-message.is-error {
+    background: #fdecea;
+    color: #b42318;
+}
+
+/* ---------- Buttons (work on <a> and <button>) ---------- */
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.primary-button,
+.secondary-button {
+    display: inline-block;
+    padding: 12px 22px;
+    font: inherit;
+    text-align: center;
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.primary-button {
+    background: var(--yellow);
+    color: var(--green-900);
+}
+
+.primary-button:hover {
+    background: var(--yellow-dark);
+}
+
+.secondary-button {
+    background: var(--white);
+    color: var(--green-700);
+    border-color: var(--line);
+}
+
+.secondary-button:hover {
+    background: var(--green-100);
+}
+
+.primary-button:active,
+.secondary-button:active {
+    transform: scale(0.98);
+}
+
+.primary-button:disabled,
+.secondary-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* ---------- Footer ---------- */
+.main-content>footer {
+    margin-top: 32px;
+    margin-bottom: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+
+    .page-heading,
+    .profile-info-card,
+    .main-content>footer {
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+
+    .profile-info-card {
+        padding: 18px;
+    }
+
+    #profileDetails dl,
+    #profileDetails .profile-grid {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions .primary-button,
+    .form-actions .secondary-button {
+        width: 100%;
+    }
+}

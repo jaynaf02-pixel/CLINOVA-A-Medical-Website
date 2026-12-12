@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinova | Doctor Profiles</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/doctor.css">
+  <link rel="stylesheet" href="css/family.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-text">
+          <h2>Clinova</h2>
+          <p>Beyond Distance. Within Reach.</p>
+        </div>
+      </div>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a href="index.html">Dashboard</a>
+        <a href="family.html">Family Members</a>
+        <a href="doctors.html" class="active">Doctors</a>
+        <a href="bookings.html">Appointments</a>
+        <a href="records.html">Medical Records</a>
+        <a href="assistant.html">AI Assistant</a>
+        <a href="profile.html">My Profile</a>
+        <a href="auth.html">Login / Register</a>
+        <a href="auth.html" data-clinova-logout>Log out</a>
+      </nav>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <h3>Doctor Profiles</h3>
+        <p>Loading account…</p>
+      </header>
+      <section class="page-heading">
+        <h1>Find a doctor</h1>
+        <p>Browse doctor profiles that have been approved by a Clinova administrator.</p>
+      </section>
+      <section class="panel">
+        <div class="section-title-row">
+          <div>
+            <h2>Doctor directory</h2>
+            <p>Only verified and approved profiles are shown.</p>
+          </div><span id="doctorApiStatus" class="status-pill status-pending">Loading</span>
+        </div>
+        <div id="doctorList" class="doctor-grid">
+          <div class="empty-state"><span>🩺</span><strong>Loading verified doctors…</strong></div>
+        </div>
+      </section>
+      <section class="panel" id="doctorProfilePanel" hidden>
+        <div class="section-title-row">
+          <div>
+            <h2>Your doctor profile</h2>
+            <p>Doctor accounts can submit a profile for administrator verification.</p>
+          </div>
+        </div>
+        <form id="doctorProfileForm" class="form-grid">
+          <label>Specialization<input name="specialization" maxlength="100" required
+              placeholder="e.g. Cardiology"></label>
+          <label>Qualification<input name="qualification" maxlength="160" required placeholder="e.g. MBBS, MD"></label>
+          <label>Years of experience<input name="experienceYears" type="number" min="0" max="70" required></label>
+          <label>Consultation fee<input name="consultationFee" type="number" min="0" step="1" value="0"></label>
+          <label>Clinic / hospital name<input name="clinicName" maxlength="120"></label>
+          <label>Languages<input name="languages" maxlength="200" placeholder="English, Bengali"></label>
+          <label class="full-width">Professional introduction<textarea name="bio" rows="3"
+              maxlength="1000"></textarea></label>
+          <div class="full-width"><button class="primary-button" type="submit">Save doctor profile</button></div>
+        </form>
+        <p id="doctorProfileMessage" class="form-message" role="status" aria-live="polite"></p>
+      </section>
+      <div class="info-banner"><strong>Doctor Verification & Safety:</strong> All doctor profiles displayed on Clinova
+        are reviewed and approved by our administrations.Please verify appoinment details before booking and
+        consultation.</div>
+      <footer>
+        <p>Clinova &copy; 2026.</p>
+      </footer>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/doctors.js"></script>
+</body>
+
+</html>

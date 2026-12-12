@@ -1,0 +1,321 @@
+/* Clinova – css/assistant.css  (self-contained)
+   Load AFTER style.css. Needs only style.css + this file. */
+
+/* ---------- Page spacing ---------- */
+.page-heading,
+.chat-container,
+.main-content>footer {
+    margin-left: 32px;
+    margin-right: 32px;
+}
+
+.page-heading {
+    margin-top: 32px;
+    margin-bottom: 24px;
+}
+
+.page-heading h1 {
+    font-size: 1.9rem;
+    color: var(--green-900);
+}
+
+.page-heading p {
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+/* ---------- Chat card ---------- */
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    max-width: 900px;
+    margin-bottom: 24px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--green-700);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.chat-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--line);
+}
+
+.chat-header h2 {
+    font-size: 1.25rem;
+    color: var(--green-900);
+}
+
+.chat-header p {
+    margin-top: 2px;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.online-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    background: var(--green-100);
+    color: var(--green-700);
+}
+
+.online-status::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22a06b;
+}
+
+/* ---------- Messages ---------- */
+.chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: 420px;
+    padding: 24px;
+    overflow-y: auto;
+    background: var(--bg);
+    scroll-behavior: smooth;
+}
+
+.message {
+    display: flex;
+    max-width: 80%;
+}
+
+.assistant-message {
+    align-self: flex-start;
+}
+
+.user-message {
+    align-self: flex-end;
+}
+
+.message-content {
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.message-content strong {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 0.8rem;
+}
+
+.message-content p+p {
+    margin-top: 8px;
+}
+
+.assistant-message .message-content {
+    background: var(--white);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-bottom-left-radius: 4px;
+}
+
+.assistant-message .message-content strong {
+    color: var(--green-700);
+}
+
+.user-message .message-content {
+    background: var(--green-700);
+    color: var(--white);
+    border-bottom-right-radius: 4px;
+}
+
+.user-message .message-content strong {
+    color: #cfe6df;
+}
+
+.message.error .message-content,
+.error-message .message-content {
+    background: #fdecea;
+    border-color: #f3c1bc;
+    color: #b42318;
+}
+
+.message.loading .message-content,
+.typing .message-content {
+    color: var(--muted);
+    font-style: italic;
+}
+
+/* ---------- Suggested questions ---------- */
+.suggested-questions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 24px;
+    border-top: 1px solid var(--line);
+}
+
+.suggested-questions p {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.suggestion {
+    padding: 6px 14px;
+    font: inherit;
+    font-size: 0.85rem;
+    color: var(--green-700);
+    background: var(--green-100);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.suggestion:hover {
+    background: var(--white);
+    border-color: var(--green-700);
+}
+
+/* ---------- Input ---------- */
+.chat-input-area {
+    display: flex;
+    gap: 10px;
+    padding: 0 24px 14px;
+}
+
+.chat-input-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 16px;
+    font: inherit;
+    color: var(--ink);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+}
+
+.chat-input-area input:focus {
+    outline: none;
+    border-color: var(--green-700);
+    box-shadow: 0 0 0 3px rgba(15, 92, 74, 0.15);
+}
+
+#sendButton {
+    padding: 12px 28px;
+    font: inherit;
+    color: var(--green-900);
+    background: var(--yellow);
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+}
+
+#sendButton:hover {
+    background: var(--yellow-dark);
+}
+
+#sendButton:active {
+    transform: scale(0.98);
+}
+
+#sendButton:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* ---------- Consent and disclaimer ---------- */
+.privacy-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0 24px 14px;
+    padding: 12px 14px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--green-900);
+    background: var(--green-100);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.privacy-consent input {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--green-700);
+}
+
+.medical-disclaimer {
+    padding: 14px 24px;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: #8a6100;
+    background: #fff9e6;
+    border-top: 1px solid #f5e3a8;
+}
+
+/* ---------- Footer ---------- */
+.main-content>footer {
+    margin-top: 32px;
+    margin-bottom: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+
+    .page-heading,
+    .chat-container,
+    .main-content>footer {
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+
+    .chat-header {
+        flex-direction: column;
+        padding: 16px;
+    }
+
+    .chat-messages {
+        height: 340px;
+        padding: 16px;
+    }
+
+    .message {
+        max-width: 92%;
+    }
+
+    .suggested-questions,
+    .medical-disclaimer {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .chat-input-area {
+        padding: 0 16px 14px;
+    }
+
+    .privacy-consent {
+        margin: 0 16px 14px;
+    }
+
+    #sendButton {
+        padding: 12px 20px;
+    }
+}

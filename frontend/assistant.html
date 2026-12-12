@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinova | AI Assistant</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/doctor.css">
+  <link rel="stylesheet" href="css/assistant.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-text">
+          <h2>Clinova</h2>
+          <p>Beyond Distance. Within Reach.</p>
+        </div>
+      </div>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a href="index.html">Dashboard</a>
+        <a href="family.html">Family Members</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="bookings.html">Appointments</a>
+        <a href="records.html">Medical Records</a>
+        <a href="assistant.html" class="active">AI Assistant</a>
+        <a href="profile.html">My Profile</a>
+        <a href="auth.html">Login / Register</a>
+        <a href="auth.html" data-clinova-logout>Log out</a>
+      </nav>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <h3>AI Health Assistant</h3>
+        <p>Secure server-side Gemini connection</p>
+      </header>
+      <section class="page-heading">
+        <h1>Your AI Health Assistant</h1>
+        <p>Ask general questions about health information and medical terminology.</p>
+      </section>
+      <section class="chat-container">
+        <div class="chat-header">
+          <div>
+            <h2>Clinova Assistant</h2>
+            <p>Educational health information, not diagnosis or treatment.</p>
+          </div><span class="online-status">Gemini via backend</span>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="message assistant-message">
+            <div class="message-content"><strong>Clinova Assistant</strong>
+              <p>Hello! I can explain general health concepts and medical terminology. Please do not enter names, phone
+                numbers, IDs or personal medical records.</p>
+            </div>
+          </div>
+        </div>
+        <div class="suggested-questions">
+          <p>Try asking:</p><button class="suggestion" type="button">What is a CBC test?</button><button
+            class="suggestion" type="button">What is blood pressure?</button><button class="suggestion"
+            type="button">What does haemoglobin mean?</button>
+        </div>
+        <div class="chat-input-area"><input type="text" id="userMessage" maxlength="1500"
+            placeholder="Type a non-identifying health question…"><button id="sendButton" type="button">Send</button>
+        </div>
+        <label class="privacy-consent"><input type="checkbox" id="aiConsent"> I consent to send this non-identifying
+          text to Google Gemini through Clinova's backend. I will not enter names, phone numbers, addresses, IDs, or
+          real patient records.</label>
+        <p class="medical-disclaimer">Educational information only. This assistant cannot diagnose or prescribe. For
+          emergencies, contact local emergency services. Do not submit real health records or sensitive personal data.
+          Review Google's current Gemini API data-use terms before use.</p>
+      </section>
+      <footer>
+        <p>Clinova &copy; 2026. Healthcare information is not a substitute for professional medical advice.</p>
+      </footer>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/assistant.js"></script>
+</body>
+
+</html>

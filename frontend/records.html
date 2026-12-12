@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinova | Medical Records</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/doctor.css">
+  <link rel="stylesheet" href="css/records.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-text">
+          <h2>Clinova</h2>
+          <p>Beyond Distance. Within Reach.</p>
+        </div>
+      </div>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a href="index.html">Dashboard</a>
+        <a href="family.html">Family Members</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="bookings.html">Appointments</a>
+        <a href="records.html" class="active">Medical Records</a>
+        <a href="assistant.html">AI Assistant</a>
+        <a href="profile.html">My Profile</a>
+        <a href="auth.html">Login / Register</a>
+        <a href="auth.html" data-clinova-logout>Log out</a>
+      </nav>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <h3>Medical Records</h3>
+        <p>Loading account…</p>
+      </header>
+      <section class="page-heading">
+        <h1>Your Medical Records</h1>
+        <p>Upload and manage documents linked to your signed-in account.</p>
+      </section>
+      <section class="upload-section">
+        <h2>Upload a Medical Record</h2>
+        <p>PDF, JPG or PNG files up to 5 MB. Files are private and are not served as public static assets.</p>
+        <form id="recordUploadForm" class="upload-box">
+          <div class="upload-icon">📄</div>
+          <h3>Choose a file to upload</h3><input type="text" name="title" id="recordTitle" maxlength="120"
+            placeholder="Optional title (e.g. Blood test report)"><input type="file" id="recordFile" name="record"
+            accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+            aria-label="Choose a PDF, JPG or PNG medical record" required><button type="submit" id="uploadButton">Upload
+            Record</button>
+          <p id="uploadMessage" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <section class="records-section">
+        <div class="records-heading">
+          <h2>Saved Records</h2><input type="search" id="searchRecords" placeholder="Search your records…">
+        </div>
+        <div class="record-list" id="recordList">
+          <div class="empty-state"><span>📁</span><strong>Loading saved records…</strong></div>
+        </div>
+      </section>
+      <div class="info-banner"><strong>Privacy Remainder:</strong>Your medical records are private.Do not share
+        sensitive health information with unauthorized users.</div>
+      <footer>
+        <p>Clinova &copy; 2026.</p>
+      </footer>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/records.js"></script>
+</body>
+
+</html>

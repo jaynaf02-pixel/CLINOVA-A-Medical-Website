@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinova | Appointments</title>
+  <link rel="stylesheet" href="css/doctor.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/bookings.css">
+  <link rel="stylesheet" href="css/family.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-text">
+          <h2>Clinova</h2>
+          <p>Beyond Distance. Within Reach.</p>
+        </div>
+      </div>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a href="index.html">Dashboard</a>
+        <a href="family.html">Family Members</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="bookings.html" class="active">Appointments</a>
+        <a href="records.html">Medical Records</a>
+        <a href="assistant.html">AI Assistant</a>
+        <a href="profile.html">My Profile</a>
+        <a href="auth.html">Login / Register</a>
+        <a href="auth.html" data-clinova-logout>Log out</a>
+      </nav>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <h3>Appointments</h3>
+        <p>Loading account…</p>
+      </header>
+      <section class="page-heading">
+        <h1>Appointment booking</h1>
+        <p>Submit a request to a verified doctor. The doctor must confirm it.</p>
+      </section>
+      <section class="split-layout">
+        <section class="panel">
+          <div class="section-title-row">
+            <div>
+              <h2>Request an appointment</h2>
+              <p>Choose yourself or one of your saved family members.</p>
+            </div><span class="status-pill status-live">Live API</span>
+          </div>
+          <form id="bookingForm" class="form-grid">
+            <label>Patient<select name="familyMemberId" id="bookingPatient">
+                <option value="">Myself</option>
+              </select></label>
+            <label>Doctor<select name="doctorId" id="bookingDoctor" required>
+                <option value="">Loading doctors…</option>
+              </select></label>
+            <label>Preferred date<input name="date" type="date" required></label>
+            <label>Preferred time<input name="time" type="time" required></label>
+            <label class="full-width">Reason for visit<textarea name="reason" rows="3" maxlength="500"
+                placeholder="Brief reason (avoid highly sensitive details)"></textarea></label>
+            <div class="full-width form-actions"><button type="submit" class="primary-button">Submit appointment
+                request</button><button type="reset" class="secondary-button">Clear</button></div>
+          </form>
+          <p id="bookingMessage" class="form-message" role="status" aria-live="polite">Sign in to request an
+            appointment. Only verified doctors are available.</p>
+        </section>
+        <section class="panel">
+          <div class="section-title-row">
+            <div>
+              <h2>Your appointments</h2>
+              <p>Requests and their latest status.</p>
+            </div>
+          </div>
+          <div id="bookingList" class="stack-list">
+            <div class="empty-state"><span>📅</span><strong>Loading appointments…</strong></div>
+          </div>
+        </section>
+      </section>
+      <div class="info-banner"><strong>Booking note:</strong> Submitting creates a request, not a confirmed appointment.
+        The doctor must confirm it. The current MVP checks exact-time conflicts; it does not provide a real-time
+        availability calendar or send SMS/email notifications.</div>
+      <footer>
+        <p>Clinova &copy; 2026.</p>
+      </footer>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/bookings.js"></script>
+</body>
+
+</html>

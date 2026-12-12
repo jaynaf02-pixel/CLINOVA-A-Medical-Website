@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinova | Admin</title>
+    <link rel="stylesheet" href="css/doctor.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-text">
+                    <h2>Clinova</h2>
+                    <p>Administrator</p>
+                </div>
+            </div>
+            <nav class="sidebar-nav" aria-label="Admin navigation">
+                <a href="index.html">Dashboard</a>
+                <a href="admin.html" class="active">Doctor approvals</a>
+                <a href="profile.html">My Profile</a>
+                <a href="auth.html">Login / Register</a>
+                <a href="auth.html" data-clinova-logout>Log out</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header class="topbar">
+                <h3>Administrator</h3>
+                <p>Restricted access</p>
+            </header>
+            <section class="page-heading">
+                <h1>Doctor profile approvals</h1>
+                <p>Review profiles submitted by registered doctor accounts.</p>
+            </section>
+            <section class="panel">
+                <div class="section-title-row">
+                    <div>
+                        <h2>Pending doctor profiles</h2>
+                        <p>Approving a doctor also approves the associated doctor account.</p>
+                    </div>
+                </div>
+                <div id="pendingDoctorList" class="doctor-grid">
+                    <div class="empty-state"><strong>Loading approval queue…</strong></div>
+                </div>
+                <p id="adminMessage" class="form-message" role="status" aria-live="polite"></p>
+            </section>
+            <div class="info-banner"><strong>Admin setup:</strong> Create the first administrator using the documented
+                <code>npm run create-admin</code> command and credentials in the backend environment file. Never expose
+                admin credentials or seed scripts publicly.
+            </div>
+        </main>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

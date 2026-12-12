@@ -1,0 +1,354 @@
+/* Clinova – css/records.css  (self-contained)
+   Load AFTER style.css. Needs only style.css + this file. */
+
+/* ---------- Page spacing ---------- */
+.page-heading,
+.upload-section,
+.records-section,
+.info-banner,
+.main-content>footer {
+    margin-left: 32px;
+    margin-right: 32px;
+}
+
+.page-heading {
+    margin-top: 32px;
+    margin-bottom: 24px;
+}
+
+.page-heading h1 {
+    font-size: 1.9rem;
+    color: var(--green-900);
+}
+
+.page-heading p {
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+/* ---------- Upload section ---------- */
+.upload-section,
+.records-section {
+    margin-bottom: 24px;
+    padding: 24px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--green-700);
+    border-radius: var(--radius);
+}
+
+.upload-section h2,
+.records-section h2 {
+    font-size: 1.25rem;
+    color: var(--green-900);
+}
+
+.upload-section>p {
+    margin-top: 2px;
+    margin-bottom: 20px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.upload-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 32px 20px;
+    text-align: center;
+    background: var(--bg);
+    border: 2px dashed var(--line);
+    border-radius: var(--radius);
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.upload-box:hover,
+.upload-box.dragover {
+    border-color: var(--green-700);
+    background: var(--green-100);
+}
+
+.upload-icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    font-size: 2rem;
+    border-radius: 50%;
+    background: var(--green-100);
+}
+
+.upload-box h3 {
+    font-size: 1.1rem;
+    color: var(--green-900);
+}
+
+.upload-box input[type="text"],
+.upload-box input[type="file"] {
+    width: 100%;
+    max-width: 420px;
+    padding: 10px 12px;
+    font: inherit;
+    color: var(--ink);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.upload-box input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 6px 14px;
+    font: inherit;
+    font-size: 0.85rem;
+    color: var(--green-700);
+    background: var(--green-100);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.upload-box input:focus {
+    outline: none;
+    border-color: var(--green-700);
+    box-shadow: 0 0 0 3px rgba(15, 92, 74, 0.15);
+}
+
+.upload-box button,
+#uploadButton {
+    font: inherit;
+    padding: 12px 28px;
+    color: var(--green-900);
+    background: var(--yellow);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.upload-box button:hover {
+    background: var(--yellow-dark);
+}
+
+.upload-box button:active {
+    transform: scale(0.98);
+}
+
+.upload-box button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+#uploadMessage {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+#uploadMessage:empty {
+    display: none;
+}
+
+#uploadMessage.success,
+#uploadMessage.is-success {
+    color: #067647;
+}
+
+#uploadMessage.error,
+#uploadMessage.is-error {
+    color: #b42318;
+}
+
+/* ---------- Saved records ---------- */
+.records-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.records-heading input[type="search"] {
+    width: 100%;
+    max-width: 280px;
+    padding: 10px 14px;
+    font: inherit;
+    color: var(--ink);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+}
+
+.records-heading input[type="search"]:focus {
+    outline: none;
+    border-color: var(--green-700);
+    box-shadow: 0 0 0 3px rgba(15, 92, 74, 0.15);
+}
+
+.record-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.record-card,
+.record-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    transition: box-shadow 0.2s;
+}
+
+.record-card:hover,
+.record-item:hover {
+    box-shadow: 0 6px 18px rgba(11, 61, 51, 0.08);
+}
+
+.record-icon {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    font-size: 1.3rem;
+    border-radius: 10px;
+    background: var(--green-100);
+}
+
+.record-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.record-card h3,
+.record-item h3 {
+    font-size: 1rem;
+    color: var(--green-900);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.record-card p,
+.record-item p,
+.record-meta {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.record-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.record-actions button,
+.record-actions a {
+    padding: 6px 14px;
+    font: inherit;
+    font-size: 0.85rem;
+    color: var(--green-700);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.record-actions button:hover,
+.record-actions a:hover {
+    background: var(--green-100);
+}
+
+.record-actions .delete-button,
+.record-actions button[data-action="delete"] {
+    color: #b42318;
+    border-color: #f3c1bc;
+}
+
+.record-actions .delete-button:hover,
+.record-actions button[data-action="delete"]:hover {
+    background: #fdecea;
+}
+
+/* ---------- Empty state ---------- */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 32px 16px;
+    text-align: center;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+}
+
+.empty-state span {
+    font-size: 2rem;
+}
+
+.empty-state strong {
+    color: var(--ink);
+}
+
+.empty-state a {
+    color: var(--green-700);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* ---------- Banner and footer ---------- */
+.info-banner {
+    margin-bottom: 24px;
+    padding: 14px 18px;
+    background: var(--green-100);
+    border-left: 4px solid var(--green-700);
+    border-radius: 10px;
+    color: var(--green-900);
+    font-size: 0.92rem;
+}
+
+.main-content>footer {
+    margin-top: 32px;
+    margin-bottom: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+
+    .page-heading,
+    .upload-section,
+    .records-section,
+    .info-banner,
+    .main-content>footer {
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+
+    .upload-section,
+    .records-section {
+        padding: 18px;
+    }
+
+    .records-heading input[type="search"] {
+        max-width: none;
+    }
+
+    .record-card,
+    .record-item {
+        flex-wrap: wrap;
+    }
+
+    .record-actions {
+        width: 100%;
+    }
+}

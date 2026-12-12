@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinova | My Profile</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/profile.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-text">
+          <h2>Clinova</h2>
+          <p>Beyond Distance. Within Reach.</p>
+        </div>
+      </div>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a href="index.html">Dashboard</a>
+        <a href="family.html">Family Members</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="bookings.html">Appointments</a>
+        <a href="records.html">Medical Records</a>
+        <a href="assistant.html">AI Assistant</a>
+        <a href="profile.html" class="active">My Profile</a>
+        <a href="auth.html">Login / Register</a>
+        <a href="auth.html" data-clinova-logout>Log out</a>
+      </nav>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <h3>My Profile</h3>
+        <p>Account information</p>
+      </header>
+      <section class="page-heading">
+        <h1>My Clinova account</h1>
+        <p>Review your account and sign out securely.</p>
+      </section>
+      <section class="profile-info-card">
+        <h2>Account details</h2>
+        <div id="profileDetails">
+          <p>Loading account…</p>
+        </div>
+        <p id="profileMessage" class="form-message" role="status" aria-live="polite"></p>
+        <div class="form-actions"><a href="auth.html" class="secondary-button">Login / Register</a><button
+            id="logoutButton" class="primary-button" type="button">Log out</button></div>
+      </section>
+      <section class="profile-info-card">
+        <h2>Data handling</h2>
+        <p>Family profiles and medical-record metadata are stored in MongoDB and are restricted to the signed-in
+          account. Uploaded files are stored in a private local directory outside the public web folder.</p>
+      </section>
+      <section class="profile-info-card privacy-warning">
+        <h2>Development and privacy notice</h2>
+        <p>This is a hackathon development build. Do not use real patient information until production-grade hosting,
+          encryption at rest, backup/retention, access logging, privacy notices and security testing have been
+          completed.</p>
+      </section>
+      <footer>
+        <p>Clinova &copy; 2026.</p>
+      </footer>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+
+</html>

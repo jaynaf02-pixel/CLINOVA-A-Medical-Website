@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinova | Login & Registration</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/doctor.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-text">
+          <h2>Clinova</h2>
+          <p>Beyond Distance. Within Reach.</p>
+        </div>
+      </div>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a href="index.html">Dashboard</a>
+        <a href="family.html">Family Members</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="bookings.html">Appointments</a>
+        <a href="records.html">Medical Records</a>
+        <a href="assistant.html">AI Assistant</a>
+        <a href="profile.html">My Profile</a>
+        <a href="auth.html" class="active">Login / Register</a>
+        <a href="auth.html" data-clinova-logout>Log out</a>
+      </nav>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <h3>Login & Registration</h3>
+        <p>Secure Clinova account access</p>
+      </header>
+      <section class="page-heading">
+        <h1>Your Clinova account</h1>
+        <p>Create an account or sign in with your phone number and password.</p>
+      </section>
+      <section class="auth-layout">
+        <section class="panel auth-panel">
+          <div class="section-title-row">
+            <div>
+              <h2>Login</h2>
+              <p>Access your saved family profiles and records.</p>
+            </div>
+          </div>
+          <form id="loginForm" class="form-grid single-column">
+            <label>Phone number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required
+                placeholder="e.g. +919876543210"></label>
+            <label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" required
+                placeholder="Your password"></label>
+            <button type="submit" class="primary-button">Sign in</button>
+          </form>
+          <p id="loginMessage" class="form-message" role="status" aria-live="polite">Your session is stored in a secure
+            HttpOnly cookie.</p>
+        </section>
+        <section class="panel auth-panel">
+          <div class="section-title-row">
+            <div>
+              <h2>Register</h2>
+              <p>Patient accounts are activated immediately. Doctor accounts need approval.</p>
+            </div>
+          </div>
+          <form id="registerForm" class="form-grid single-column">
+            <label>Full name<input name="fullName" type="text" autocomplete="name" maxlength="80" minlength="2" required
+                placeholder="Enter full name"></label>
+            <label>Phone number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required
+                placeholder="e.g. +919876543210"></label>
+            <label>Password<input name="password" type="password" autocomplete="new-password" minlength="8"
+                maxlength="128" required placeholder="At least 8 characters"></label>
+            <label>Account role<select name="role" required>
+                <option value="patient">Patient</option>
+                <option value="doctor">Doctor</option>
+              </select></label>
+            <button type="submit" class="primary-button">Create account</button>
+          </form>
+          <p id="registerMessage" class="form-message" role="status" aria-live="polite">Administrator accounts cannot be
+            created through public registration.</p>
+        </section>
+      </section>
+      <div class="info-banner"><strong>Security:</strong> Passwords are hashed on the server. Never reuse a sensitive
+        password. This is a hackathon development build; do not use real patient information until security, privacy and
+        deployment controls have been independently reviewed.</div>
+      <footer>
+        <p>Clinova &copy; 2026. Healthcare information is not a substitute for professional medical advice.</p>
+      </footer>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+
+</html>

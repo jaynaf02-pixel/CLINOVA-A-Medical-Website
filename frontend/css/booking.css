@@ -1,0 +1,409 @@
+/* Clinova – css/bookings.css  (self-contained)
+   Load AFTER style.css. Needs only style.css + this file. */
+
+/* ---------- Page spacing ---------- */
+.page-heading,
+.split-layout,
+.info-banner,
+.main-content>footer {
+    margin-left: 32px;
+    margin-right: 32px;
+}
+
+.page-heading {
+    margin-top: 32px;
+    margin-bottom: 24px;
+}
+
+.page-heading h1 {
+    font-size: 1.9rem;
+    color: var(--green-900);
+}
+
+.page-heading p {
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.main-content>.panel {
+    margin: 0 32px 24px;
+}
+
+/* ---------- Layout ---------- */
+.split-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+    margin-bottom: 24px;
+}
+
+.panel {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--green-700);
+    border-radius: var(--radius);
+    padding: 24px;
+}
+
+.section-title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.section-title-row h2 {
+    font-size: 1.25rem;
+    color: var(--green-900);
+}
+
+.section-title-row p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 2px;
+}
+
+/* ---------- Status pills ---------- */
+.status-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    background: var(--bg);
+    color: var(--muted);
+}
+
+.status-pill.status-live,
+.status-pill.status-confirmed,
+.status-pill.status-completed,
+.status-pill.status-approved {
+    background: var(--green-100);
+    color: var(--green-700);
+}
+
+.status-pill.status-pending,
+.status-pill.status-booked,
+.status-pill.status-scheduled {
+    background: #fff4d6;
+    color: #8a6100;
+}
+
+.status-pill.status-cancelled,
+.status-pill.status-rejected,
+.status-pill.status-error {
+    background: #fdecea;
+    color: #b42318;
+}
+
+/* ---------- Booking form ---------- */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.form-grid .full-width {
+    grid-column: 1 / -1;
+}
+
+.form-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.9rem;
+    color: var(--ink);
+}
+
+.form-grid input,
+.form-grid select,
+.form-grid textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    color: var(--ink);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.form-grid textarea {
+    resize: vertical;
+    min-height: 84px;
+}
+
+.form-grid input:focus,
+.form-grid select:focus,
+.form-grid textarea:focus {
+    outline: none;
+    border-color: var(--green-700);
+    box-shadow: 0 0 0 3px rgba(15, 92, 74, 0.15);
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* ---------- Buttons ---------- */
+.primary-button,
+.secondary-button,
+.danger-button {
+    font: inherit;
+    padding: 12px 22px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.primary-button {
+    background: var(--yellow);
+    color: var(--green-900);
+}
+
+.primary-button:hover {
+    background: var(--yellow-dark);
+}
+
+.secondary-button {
+    background: var(--white);
+    color: var(--green-700);
+    border-color: var(--line);
+}
+
+.secondary-button:hover {
+    background: var(--green-100);
+}
+
+.danger-button,
+.cancel-button {
+    background: var(--white);
+    color: #b42318;
+    border-color: #f3c1bc;
+}
+
+.danger-button:hover,
+.cancel-button:hover {
+    background: #fdecea;
+}
+
+.primary-button:active,
+.secondary-button:active,
+.danger-button:active {
+    transform: scale(0.98);
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.form-message {
+    margin-top: 16px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    background: var(--bg);
+    color: var(--muted);
+}
+
+.form-message:empty {
+    display: none;
+}
+
+.form-message.success,
+.form-message.is-success {
+    background: #e6f6ee;
+    color: #067647;
+}
+
+.form-message.error,
+.form-message.is-error {
+    background: #fdecea;
+    color: #b42318;
+}
+
+/* ---------- Filter tabs (optional) ---------- */
+.filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.filter-tabs button {
+    padding: 6px 14px;
+    font: inherit;
+    font-size: 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.filter-tabs button.active {
+    background: var(--green-700);
+    border-color: var(--green-700);
+    color: var(--white);
+}
+
+/* ---------- Appointment list ---------- */
+.stack-list,
+.appointment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.appointment-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--green-700);
+    border-radius: 12px;
+}
+
+.appointment-card.cancelled {
+    border-left-color: #b42318;
+    opacity: 0.8;
+}
+
+.appointment-date {
+    flex: 0 0 64px;
+    padding: 8px 0;
+    text-align: center;
+    border-radius: 10px;
+    background: var(--green-100);
+    color: var(--green-700);
+    line-height: 1.2;
+}
+
+.appointment-date strong {
+    display: block;
+    font-size: 1.4rem;
+}
+
+.appointment-date span {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+
+.appointment-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.appointment-card h3 {
+    font-size: 1.05rem;
+    color: var(--green-900);
+}
+
+.appointment-card p {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.appointment-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.appointment-actions button {
+    padding: 6px 14px;
+    font-size: 0.85rem;
+}
+
+/* ---------- Empty state ---------- */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 32px 16px;
+    text-align: center;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+}
+
+.empty-state span {
+    font-size: 2rem;
+}
+
+.empty-state strong {
+    color: var(--ink);
+}
+
+.empty-state a {
+    color: var(--green-700);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* ---------- Banner and footer ---------- */
+.info-banner {
+    margin-bottom: 24px;
+    padding: 14px 18px;
+    background: var(--green-100);
+    border-left: 4px solid var(--green-700);
+    border-radius: 10px;
+    color: var(--green-900);
+    font-size: 0.92rem;
+}
+
+.main-content>footer {
+    margin-top: 32px;
+    margin-bottom: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+    .split-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .page-heading,
+    .split-layout,
+    .info-banner,
+    .main-content>footer {
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+
+    .main-content>.panel {
+        margin: 0 16px 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .appointment-card {
+        flex-wrap: wrap;
+    }
+
+    .appointment-actions {
+        flex-direction: row;
+        align-items: center;
+        width: 100%;
+    }
+}

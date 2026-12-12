@@ -1,0 +1,113 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinova | Family Members</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/family.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-text">
+          <h2>Clinova</h2>
+          <p>Beyond Distance. Within Reach.</p>
+        </div>
+      </div>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a href="index.html">Dashboard</a>
+        <a href="family.html" class="active">Family Members</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="bookings.html">Appointments</a>
+        <a href="records.html">Medical Records</a>
+        <a href="assistant.html">AI Assistant</a>
+        <a href="profile.html">My Profile</a>
+        <a href="auth.html">Login / Register</a>
+        <a href="auth.html" data-clinova-logout>Log out</a>
+      </nav>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <h3>Family Members</h3>
+        <p>Loading account…</p>
+      </header>
+      <section class="page-heading">
+        <h1>Manage family health profiles</h1>
+        <p>Family member details are saved to your Clinova account.</p>
+      </section>
+      <section class="split-layout">
+        <section class="panel">
+          <div class="section-title-row">
+            <div>
+              <h2>Add a family member</h2>
+              <p>Details follow the FamilyMember fields visible in your teammate's schema screenshot.</p>
+            </div><span class="status-pill status-live">MongoDB connected via API</span>
+          </div>
+          <form id="familyForm" class="form-grid">
+            <label>Full name<input name="name" type="text" maxlength="80" minlength="2" required
+                placeholder="e.g. Sample Member"></label>
+            <label>Relationship<select name="relation" required>
+                <option value="">Choose relationship</option>
+                <option>Self</option>
+                <option>Parent</option>
+                <option>Spouse</option>
+                <option>Child</option>
+                <option>Sibling</option>
+                <option>Grandparent</option>
+                <option>Other</option>
+              </select></label>
+            <label>Date of birth<input name="dateOfBirth" type="date" required></label>
+            <label>Blood group<select name="bloodGroup">
+                <option value="">Select blood group</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+                <option>O+</option>
+                <option>O-</option>
+                <option>Unknown</option>
+              </select></label>
+            <label class="full-width">Known medical conditions<textarea name="conditions" rows="3" maxlength="800"
+                placeholder="Separate conditions with commas, or leave blank"></textarea></label>
+            <div class="full-width form-actions"><button type="submit" class="primary-button">Save family
+                member</button><button type="reset" class="secondary-button">Clear</button></div>
+          </form>
+          <p id="familyMessage" class="form-message" role="status" aria-live="polite">Sign in to save family profiles to
+            your account.</p>
+        </section>
+        <section class="panel">
+          <div class="section-title-row">
+            <div>
+              <h2>Family profiles</h2>
+              <p id="familyCount">Loading…</p>
+            </div>
+          </div>
+          <div id="familyList" class="stack-list">
+            <div class="empty-state"><span>👥</span><strong>Loading family profiles…</strong></div>
+          </div>
+        </section>
+      </section>
+      <div class="info-banner"><strong>Privacy reminder:</strong> Family profiles contain sensitive health information.
+        Use synthetic data during the hackathon demonstration. The server restricts each profile to the account that
+        created it.</div>
+      <footer>
+        <p>Clinova &copy; 2026.</p>
+      </footer>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/family.js"></script>
+</body>
+
+</html>
+
+```
+
+css code

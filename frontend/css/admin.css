@@ -1,0 +1,318 @@
+/* Clinova – css/admin.css  (self-contained)
+   Load AFTER style.css. Needs only style.css + this file. */
+
+/* ---------- Page spacing ---------- */
+.page-heading,
+.info-banner,
+.main-content>footer {
+    margin-left: 32px;
+    margin-right: 32px;
+}
+
+.page-heading {
+    margin-top: 32px;
+    margin-bottom: 24px;
+}
+
+.page-heading h1 {
+    font-size: 1.9rem;
+    color: var(--green-900);
+}
+
+.page-heading p {
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.main-content>.panel {
+    margin: 0 32px 24px;
+}
+
+/* ---------- Panel ---------- */
+.panel {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--green-700);
+    border-radius: var(--radius);
+    padding: 24px;
+}
+
+.section-title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.section-title-row h2 {
+    font-size: 1.25rem;
+    color: var(--green-900);
+}
+
+.section-title-row p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 2px;
+}
+
+/* ---------- Status pills ---------- */
+.status-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    background: var(--bg);
+    color: var(--muted);
+}
+
+.status-pill.status-pending {
+    background: #fff4d6;
+    color: #8a6100;
+}
+
+.status-pill.status-approved,
+.status-pill.status-live {
+    background: var(--green-100);
+    color: var(--green-700);
+}
+
+.status-pill.status-rejected {
+    background: #fdecea;
+    color: #b42318;
+}
+
+/* ---------- Approval queue ---------- */
+.doctor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+}
+
+.doctor-grid>.empty-state {
+    grid-column: 1 / -1;
+}
+
+.doctor-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--yellow);
+    border-radius: var(--radius);
+}
+
+.doctor-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.doctor-avatar {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--green-100);
+    color: var(--green-700);
+    font-size: 1.2rem;
+}
+
+.doctor-card h3 {
+    font-size: 1.1rem;
+    color: var(--green-900);
+    line-height: 1.3;
+}
+
+.doctor-specialization {
+    color: var(--green-700);
+    font-size: 0.9rem;
+}
+
+.doctor-card p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+.doctor-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.doctor-meta span {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+
+/* approve / reject buttons */
+.doctor-actions,
+.approval-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 6px;
+}
+
+.primary-button,
+.secondary-button,
+.danger-button,
+.approve-button,
+.reject-button {
+    padding: 10px 18px;
+    font: inherit;
+    font-size: 0.9rem;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.primary-button,
+.approve-button {
+    background: var(--yellow);
+    color: var(--green-900);
+}
+
+.primary-button:hover,
+.approve-button:hover {
+    background: var(--yellow-dark);
+}
+
+.secondary-button {
+    background: var(--white);
+    color: var(--green-700);
+    border-color: var(--line);
+}
+
+.secondary-button:hover {
+    background: var(--green-100);
+}
+
+.danger-button,
+.reject-button {
+    background: var(--white);
+    color: #b42318;
+    border-color: #f3c1bc;
+}
+
+.danger-button:hover,
+.reject-button:hover {
+    background: #fdecea;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* ---------- Message ---------- */
+.form-message {
+    margin-top: 16px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    background: var(--bg);
+    color: var(--muted);
+}
+
+.form-message:empty {
+    display: none;
+}
+
+.form-message.success,
+.form-message.is-success {
+    background: #e6f6ee;
+    color: #067647;
+}
+
+.form-message.error,
+.form-message.is-error {
+    background: #fdecea;
+    color: #b42318;
+}
+
+/* ---------- Empty state ---------- */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 32px 16px;
+    text-align: center;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+}
+
+.empty-state span {
+    font-size: 2rem;
+}
+
+.empty-state strong {
+    color: var(--ink);
+}
+
+/* ---------- Banner ---------- */
+.info-banner {
+    margin-bottom: 32px;
+    padding: 14px 18px;
+    background: var(--green-100);
+    border-left: 4px solid var(--green-700);
+    border-radius: 10px;
+    color: var(--green-900);
+    font-size: 0.92rem;
+}
+
+.info-banner code {
+    padding: 2px 6px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.85rem;
+    background: var(--white);
+    border-radius: 6px;
+}
+
+.main-content>footer {
+    margin-top: 32px;
+    margin-bottom: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+
+    .page-heading,
+    .info-banner,
+    .main-content>footer {
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+
+    .main-content>.panel {
+        margin: 0 16px 20px;
+    }
+
+    .doctor-grid {
+        grid-template-columns: 1fr;
+    }
+}

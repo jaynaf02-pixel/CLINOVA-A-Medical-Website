@@ -1,0 +1,199 @@
+/* Clinova – css/auth.css  (self-contained)
+   Load AFTER style.css. Needs only style.css + this file. */
+
+/* ---------- Page spacing ---------- */
+.page-heading,
+.auth-layout,
+.info-banner,
+.main-content>footer {
+    margin-left: 32px;
+    margin-right: 32px;
+}
+
+.page-heading {
+    margin-top: 32px;
+    margin-bottom: 24px;
+}
+
+.page-heading h1 {
+    font-size: 1.9rem;
+    color: var(--green-900);
+}
+
+.page-heading p {
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+/* ---------- Login / Register layout ---------- */
+.auth-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+    max-width: 960px;
+    margin-bottom: 24px;
+}
+
+.panel {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--green-700);
+    border-radius: var(--radius);
+    padding: 28px;
+}
+
+.auth-panel:nth-child(2) {
+    border-top-color: var(--yellow);
+}
+
+.section-title-row {
+    margin-bottom: 20px;
+}
+
+.section-title-row h2 {
+    font-size: 1.35rem;
+    color: var(--green-900);
+}
+
+.section-title-row p {
+    margin-top: 4px;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* ---------- Forms ---------- */
+.form-grid {
+    display: grid;
+    gap: 16px;
+}
+
+.form-grid.single-column {
+    grid-template-columns: 1fr;
+}
+
+.form-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.9rem;
+    color: var(--ink);
+}
+
+.form-grid input,
+.form-grid select {
+    width: 100%;
+    padding: 12px 14px;
+    font: inherit;
+    color: var(--ink);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.form-grid input::placeholder {
+    color: #9aaaa5;
+}
+
+.form-grid input:focus,
+.form-grid select:focus {
+    outline: none;
+    border-color: var(--green-700);
+    box-shadow: 0 0 0 3px rgba(15, 92, 74, 0.15);
+}
+
+.primary-button {
+    margin-top: 4px;
+    padding: 13px 22px;
+    font: inherit;
+    color: var(--green-900);
+    background: var(--yellow);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.primary-button:hover {
+    background: var(--yellow-dark);
+}
+
+.primary-button:active {
+    transform: scale(0.98);
+}
+
+.primary-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* ---------- Messages ---------- */
+.form-message {
+    margin-top: 16px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    background: var(--bg);
+    color: var(--muted);
+}
+
+.form-message:empty {
+    display: none;
+}
+
+.form-message.success,
+.form-message.is-success {
+    background: #e6f6ee;
+    color: #067647;
+}
+
+.form-message.error,
+.form-message.is-error {
+    background: #fdecea;
+    color: #b42318;
+}
+
+/* ---------- Banner and footer ---------- */
+.info-banner {
+    max-width: 960px;
+    margin-bottom: 24px;
+    padding: 14px 18px;
+    background: var(--green-100);
+    border-left: 4px solid var(--green-700);
+    border-radius: 10px;
+    color: var(--green-900);
+    font-size: 0.92rem;
+}
+
+.main-content>footer {
+    margin-top: 32px;
+    margin-bottom: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+    .auth-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .page-heading,
+    .auth-layout,
+    .info-banner,
+    .main-content>footer {
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+}
